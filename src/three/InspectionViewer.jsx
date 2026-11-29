@@ -4,7 +4,10 @@ import { OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
 import Studio from './Studio.jsx'
 import { Lab } from './lab/common.jsx'
-import { SCENES } from './lab/scenes.jsx'
+import { SCENES as BASE_SCENES } from './lab/scenes.jsx'
+import { MORE_SCENES } from './lab/scenes2.jsx'
+
+const SCENES = { ...BASE_SCENES, ...MORE_SCENES }
 
 /** Glides the camera to each scene's framing until the visitor grabs the controls. */
 function CameraRig({ cam, target }) {

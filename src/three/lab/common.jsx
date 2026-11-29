@@ -41,12 +41,16 @@ const MUTED = '#cdd3dc'
  *  heat (0..1):           colour in a thermal scan
  *  flag:                  highlight colour in defect / progress views (others are muted)
  *  only:                  'analysis' or 'normal' to show the mesh in one mode only
+ *  wire:                  draw as wireframe (lattice towers)
+ * In 'plan' scenes (cinematography) the analysis view only adds overlays, so meshes keep their colours.
  */
-export function T({ color = '#cccccc', map = null, rough = 0.65, metal = 0.05, heat = 0.3, flag, only, children, ...props }) {
-  const { analysis, kind } = useLab()
+export function T({ color = '#cccccc', map = null, rough = 0.65, metal = 0.05, heat = 0.3, flag, only, wire = false, children, ...props }) {
+  const lab = useLab()
+  const { kind } = lab
+  const analysis = lab.analysis && kind !== 'plan'
   const thermal = useMemo(() => ironbow(heat), [heat])
-  if (only === 'analysis' && !analysis) return null
-  if (only === 'normal' && analysis) return null
+  if (only === 'analysis' && !lab.analysis) return null
+  if (only === 'normal' && lab.analysis) return null
 
   let material
   if (analysis && kind === 'thermal') {
@@ -59,6 +63,7 @@ export function T({ color = '#cccccc', map = null, rough = 0.65, metal = 0.05, h
         roughness={1}
         metalness={0}
         toneMapped={false}
+        wireframe={wire}
       />
     )
   } else if (analysis) {
@@ -70,10 +75,11 @@ export function T({ color = '#cccccc', map = null, rough = 0.65, metal = 0.05, h
         emissiveIntensity={flag ? 0.35 : 0}
         roughness={0.8}
         metalness={0}
+        wireframe={wire}
       />
     )
   } else {
-    material = <meshStandardMaterial key="normal" color={color} map={map} roughness={rough} metalness={metal} />
+    material = <meshStandardMaterial key="normal" color={color} map={map} roughness={rough} metalness={metal} wireframe={wire} />
   }
 
   return (
@@ -120,11 +126,12 @@ export function Ground({ radius = 7.5, color = '#ddd6c6', heat = 0.1 }) {
   }, [])
   useEffect(() => () => alpha.dispose(), [alpha])
   const thermal = analysis && kind === 'thermal'
+  const muted = analysis && !thermal && kind !== 'plan'
   return (
     <mesh rotation-x={-Math.PI / 2} receiveShadow>
       <circleGeometry args={[radius, 72]} />
       <meshStandardMaterial
-        color={thermal ? ironbow(heat) : analysis ? '#e6e9ee' : color}
+        color={thermal ? ironbow(heat) : muted ? '#e6e9ee' : color}
         alphaMap={alpha}
         transparent
         depthWrite={false}
@@ -166,7 +173,7 @@ function beamMaterial() {
  * path(t) → { pos: [x, y, z], look: [x, y, z] }: where the drone is and what its sensor points at.
  * The nose follows the direction of travel.
  */
-export function Flier({ path, scale = 0.17 }) {
+export function Flier({ path, scale = 0.17, spread = 0.3 }) {
   const body = useRef()
   const cone = useRef()
   const state = useRef({ yaw: 0, prev: null })
@@ -208,7 +215,7 @@ export function Flier({ path, scale = 0.17 }) {
     cone.current.position.y -= scale * 0.35
     cone.current.lookAt(v.l)
     const d = cone.current.position.distanceTo(v.l)
-    const r = d * 0.3
+    const r = d * spread
     cone.current.scale.set(r, r, d)
     mat.uniforms.uTime.value = clock.elapsedTime
   })

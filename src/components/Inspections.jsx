@@ -1,11 +1,13 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import SafeCanvas from './SafeCanvas.jsx'
 import { asset } from '../asset.js'
-import { requestQuote } from '../lead.js'
+import { onShowInLab, requestQuote } from '../lead.js'
 import { INSPECTIONS, SEVERITY } from '../content.js'
 import { reducedMotion } from '../three/store.js'
 
 const InspectionViewer = lazy(() => import('../three/InspectionViewer.jsx'))
+
+const TAGS = { thermal: 'IR', ndvi: 'NDVI', map: 'Elevation', plan: 'Shot plan', progress: 'Progress' }
 
 const Arrow = () => (
   <svg viewBox="0 0 20 20" aria-hidden="true">
@@ -28,6 +30,30 @@ function Legend({ kind }) {
         <span className="legend__key" style={{ '--c': '#1f3f6e' }}>Complete</span>
         <span className="legend__key" style={{ '--c': '#cd9b3e' }}>In progress</span>
         <span className="legend__key legend__key--outline">Planned</span>
+      </div>
+    )
+  if (kind === 'ndvi')
+    return (
+      <div className="legend legend--ndvi mono" aria-hidden="true">
+        <span>Stressed</span>
+        <i />
+        <span>Healthy</span>
+      </div>
+    )
+  if (kind === 'map')
+    return (
+      <div className="legend legend--map mono" aria-hidden="true">
+        <span>Low</span>
+        <i />
+        <span>High</span>
+        <span className="legend__key legend__key--line">Contour</span>
+      </div>
+    )
+  if (kind === 'plan')
+    return (
+      <div className="legend mono" aria-hidden="true">
+        <span className="legend__key legend__key--line">Flight path</span>
+        <span className="legend__key" style={{ '--c': '#cd9b3e' }}>Shot</span>
       </div>
     )
   return (
@@ -57,6 +83,16 @@ export default function Inspections({ has3d }) {
     return () => io.disconnect()
   }, [])
   useEffect(() => () => clearTimeout(timer.current), [])
+
+  // "View in 3D" on a service card opens that service's scene.
+  useEffect(
+    () =>
+      onShowInLab(({ service }) => {
+        const i = INSPECTIONS.findIndex((s) => s.service === service)
+        if (i >= 0) choose(i)
+      }),
+    [], // eslint-disable-line react-hooks/exhaustive-deps
+  )
 
   const choose = (i) => {
     clearTimeout(timer.current)
@@ -106,8 +142,8 @@ export default function Inspections({ has3d }) {
             drones see.
           </h2>
           <p className="section__lede">
-            Pick a site and run the scan. These sites are simulated, but the faults are the kind our pilots find and report on real
-            ones.
+            Every capability, in 3D. Pick one and run the scan. The sites are simulated, but the findings are the kind our pilots
+            deliver on real ones.
           </p>
         </header>
 
@@ -139,7 +175,7 @@ export default function Inspections({ has3d }) {
               {analysis ? (
                 <>
                   <p className="inspect__label mono" role="status">
-                    {item.findings.length} findings · simulated data
+                    {item.findings.length} {item.label ?? 'findings'} · simulated data
                   </p>
                   <ol className="findings">
                     {item.findings.map((f, i) => (
@@ -168,7 +204,7 @@ export default function Inspections({ has3d }) {
                 </>
               ) : (
                 <>
-                  <p className="inspect__label mono">What we detect</p>
+                  <p className="inspect__label mono">{item.detectsLabel ?? 'What we detect'}</p>
                   <ul className="detects">
                     {item.detects.map((d) => (
                       <li key={d}>{d}</li>
@@ -212,7 +248,7 @@ export default function Inspections({ has3d }) {
               <i className="viewer__corner viewer__corner--bl" />
               <i className="viewer__corner viewer__corner--br" />
               <span className="viewer__tag mono">
-                {analysis ? (item.kind === 'thermal' ? 'IR' : 'Analysis') : 'RGB'} · {item.tab}
+                {analysis ? (TAGS[item.kind] ?? 'Analysis') : 'RGB'} · {item.tab}
               </span>
               {has3d && <span className="viewer__hint mono">{analysis ? 'Tap a pin' : 'Drag to orbit'}</span>}
               {scanning && <div className="viewer__scan" aria-hidden="true" />}

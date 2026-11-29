@@ -1,5 +1,5 @@
 import { SERVICES } from '../content.js'
-import { requestQuote } from '../lead.js'
+import { requestQuote, showInLab } from '../lead.js'
 
 export default function Services() {
   return (
@@ -31,12 +31,20 @@ export default function Services() {
                     </li>
                   ))}
                 </ul>
-                <button type="button" className="card__cta" onClick={() => requestQuote(s.title)}>
-                  Get a quote
-                  <svg viewBox="0 0 20 20" aria-hidden="true">
-                    <path d="M4 10h11m-4-4 4 4-4 4" />
-                  </svg>
-                </button>
+                <div className="card__ctas">
+                  <button type="button" className="card__cta" onClick={() => showInLab(s.title)}>
+                    <svg viewBox="0 0 20 20" aria-hidden="true" className="card__cube">
+                      <path d="M10 2.5 16.5 6v8L10 17.5 3.5 14V6L10 2.5zM3.5 6 10 9.5 16.5 6M10 9.5v8" />
+                    </svg>
+                    View in 3D
+                  </button>
+                  <button type="button" className="card__cta" onClick={() => requestQuote(s.title)}>
+                    Get a quote
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M4 10h11m-4-4 4 4-4 4" />
+                    </svg>
+                  </button>
+                </div>
               </article>
             ))}
           </div>

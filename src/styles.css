@@ -1678,11 +1678,17 @@ main,
 
 /* Service card CTA */
 
+.card__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 18px;
+}
+
 .card__cta {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 18px;
   padding: 0;
   border: 0;
   background: none;
@@ -1703,8 +1709,14 @@ main,
   transition: transform 0.3s var(--ease);
 }
 
-.card__cta:hover svg {
+.card__cta:hover svg:not(.card__cube) {
   transform: translateX(4px);
+}
+
+.card__cta .card__cube {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.5;
 }
 
 /* ───────────── Inspection lab ───────────── */
@@ -1720,6 +1732,7 @@ main,
 
 .inspect__tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 22px;
   overflow-x: auto;
@@ -1915,6 +1928,16 @@ main,
   --c: #2f5d95;
 }
 
+.sev--shot,
+.pin--shot {
+  --c: #8a6118;
+}
+
+.sev--output,
+.pin--output {
+  --c: #1f7a5a;
+}
+
 .nudge {
   padding: 18px 20px 20px;
   border-radius: 18px;
@@ -2013,6 +2036,29 @@ main,
   border-radius: 4px;
   background: linear-gradient(90deg, #0c0a2e, #33157a, #8a2391, #d6404c, #f59a2c, #ffe066, #fffbe6);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.legend--ndvi i,
+.legend--map i {
+  width: 110px;
+  height: 7px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(3, 28, 57, 0.15);
+}
+
+.legend--ndvi i {
+  background: linear-gradient(90deg, #d73027, #fc8d59, #fee08b, #91cf60, #1a9850);
+}
+
+.legend--map i {
+  background: linear-gradient(90deg, #2c7fb8, #7fcdbb, #edf8b1, #e0b060, #a0522d);
+}
+
+.legend__key.legend__key--line::before {
+  height: 3px;
+  width: 16px;
+  border-radius: 2px;
+  background: var(--gold);
 }
 
 .legend__key {
@@ -2393,6 +2439,7 @@ main,
   }
 
   .inspect__tabs {
+    flex-wrap: nowrap;
     margin-left: calc(var(--pad) * -1);
     margin-right: calc(var(--pad) * -1);
     padding: 0 var(--pad);

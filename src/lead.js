@@ -8,6 +8,20 @@ export function requestQuote(service) {
   document.getElementById('contact')?.scrollIntoView({ block: 'start' })
 }
 
+const LAB_EVENT = 'nekhbet:lab'
+
+/** Open the Inspection Lab on the 3D scene for a service. */
+export function showInLab(service) {
+  window.dispatchEvent(new CustomEvent(LAB_EVENT, { detail: { service } }))
+  document.getElementById('inspections')?.scrollIntoView({ block: 'start' })
+}
+
+export function onShowInLab(fn) {
+  const handler = (e) => fn(e.detail)
+  window.addEventListener(LAB_EVENT, handler)
+  return () => window.removeEventListener(LAB_EVENT, handler)
+}
+
 export function onQuoteRequest(fn) {
   const handler = (e) => fn(e.detail)
   window.addEventListener(EVENT, handler)
