@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { flight } from '../three/store.js'
 
-const MODES = ['Hover', 'Recon', 'Diagnostic', 'Docked', 'Survey', 'Return']
+const MODES = ['Hover', 'Recon', 'Scan', 'Diagnostic', 'Docked', 'Survey', 'Loiter', 'Return']
 
 /** Live flight telemetry, written straight to the DOM each frame. */
 export default function Hud() {

@@ -1,4 +1,4 @@
-const ITEMS = ['Film & TV', 'Construction', 'Energy & Utilities', 'Agriculture', 'Real Estate', 'Mining', 'Heritage', 'Events']
+const ITEMS = ['Solar Energy', 'Wind Energy', 'Construction', 'Oil & Gas', 'Manufacturing', 'Power & Utilities', 'Security', 'Agriculture', 'Mining', 'Film & TV']
 
 export default function Marquee() {
   const row = ITEMS.map((t) => (

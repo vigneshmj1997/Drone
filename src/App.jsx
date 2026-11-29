@@ -3,11 +3,15 @@ import Loader from './components/Loader.jsx'
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
 import Marquee from './components/Marquee.jsx'
+import Credentials from './components/Credentials.jsx'
 import Services from './components/Services.jsx'
+import Inspections from './components/Inspections.jsx'
 import Engineering from './components/Engineering.jsx'
 import Hangar from './components/Hangar.jsx'
 import Process from './components/Process.jsx'
+import Faq from './components/Faq.jsx'
 import Contact from './components/Contact.jsx'
+import QuoteDock from './components/QuoteDock.jsx'
 import Footer from './components/Footer.jsx'
 import SafeCanvas from './components/SafeCanvas.jsx'
 import { flight } from './three/store.js'
@@ -112,13 +116,17 @@ export default function App() {
       <main className={ready ? 'is-ready' : ''}>
         <Hero has3d={has3d} />
         <Marquee />
+        <Credentials />
         <Services />
+        <Inspections has3d={has3d} />
         <Engineering />
         <Hangar has3d={has3d} />
         <Process />
+        <Faq />
         <Contact />
       </main>
       <Footer />
+      <QuoteDock />
     </>
   )
 }

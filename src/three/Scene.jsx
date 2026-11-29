@@ -13,9 +13,11 @@ import { flight, reducedMotion } from './store.js'
 const DESKTOP = [
   { x: 0.4, y: -0.02, z: 0, rx: 0.32, ry: -0.55, rz: 0, s: 0.92, explode: 0, beam: 0, spin: 0 }, // hero
   { x: -0.48, y: 0.0, z: -0.6, rx: 0.75, ry: 0.7, rz: 0.08, s: 0.82, explode: 0, beam: 0, spin: 0 }, // services
+  { x: -0.95, y: 1.6, z: -1, rx: 0.3, ry: 0.4, rz: 0, s: 0.6, explode: 0, beam: 0, spin: 0 }, // inspections (docked: own viewer)
   { x: 0.46, y: -0.02, z: -0.4, rx: 0.5, ry: -0.4, rz: 0, s: 0.74, explode: 1, beam: 0, spin: 1 }, // engineering
   { x: 0.95, y: 1.6, z: -1, rx: 0.3, ry: -0.3, rz: 0, s: 0.6, explode: 0, beam: 0, spin: 0 }, // hangar (docked: off-frame)
   { x: -0.48, y: 0.38, z: -1.2, rx: 0.18, ry: 0.5, rz: 0, s: 0.75, explode: 0, beam: 1, spin: 0 }, // process
+  { x: -0.46, y: 0.02, z: -0.6, rx: 0.42, ry: 0.65, rz: 0.06, s: 0.8, explode: 0, beam: 0, spin: 0 }, // faq
   { x: 0.45, y: 0.05, z: -0.4, rx: 0.28, ry: -0.85, rz: 0, s: 0.82, explode: 0, beam: 0, spin: 0 }, // contact
 ]
 // On narrow screens text fills the width, so the drone climbs out of frame
@@ -23,8 +25,10 @@ const DESKTOP = [
 const MOBILE = [
   { x: 0, y: 0.56, z: 0, rx: 0.4, ry: -0.5, rz: 0, s: 0.8, explode: 0, beam: 0, spin: 0 },
   { x: 0.6, y: 1.7, z: -1, rx: 0.6, ry: 0.7, rz: 0, s: 0.6, explode: 0, beam: 0, spin: 0 },
+  { x: -0.6, y: 1.7, z: -1, rx: 0.3, ry: 0.4, rz: 0, s: 0.6, explode: 0, beam: 0, spin: 0 },
   { x: 0, y: 0.58, z: -0.5, rx: 0.5, ry: -0.4, rz: 0, s: 0.62, explode: 1, beam: 0, spin: 1 },
   { x: 0.6, y: 1.7, z: -1, rx: 0.3, ry: -0.3, rz: 0, s: 0.6, explode: 0, beam: 0, spin: 0 },
+  { x: -0.6, y: 1.7, z: -1, rx: 0.2, ry: 0.5, rz: 0, s: 0.6, explode: 0, beam: 0, spin: 0 },
   { x: -0.6, y: 1.7, z: -1, rx: 0.2, ry: 0.5, rz: 0, s: 0.6, explode: 0, beam: 0, spin: 0 },
   { x: 0.6, y: 1.7, z: -1, rx: 0.3, ry: -0.8, rz: 0, s: 0.6, explode: 0, beam: 0, spin: 0 },
 ]

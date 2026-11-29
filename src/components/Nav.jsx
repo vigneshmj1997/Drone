@@ -4,10 +4,10 @@ import { asset } from '../asset.js'
 
 const LINKS = [
   ['Capabilities', '#services'],
-  ['Engineering', '#engineering'],
+  ['Inspections', '#inspections'],
   ['Hangar', '#hangar'],
   ['Process', '#process'],
-  ['Contact', '#contact'],
+  ['FAQ', '#faq'],
 ]
 
 export default function Nav({ hud }) {
@@ -53,7 +53,7 @@ export default function Nav({ hud }) {
           </a>
         ))}
         <a href="#contact" className="btn btn--navy btn--sm nav__cta" onClick={close} style={{ '--i': LINKS.length }}>
-          Book a flight
+          Get a free quote
         </a>
         <p className="nav__menu-foot mono">Aerial Solution · 25°07′N 32°48′E</p>
       </nav>

@@ -39,6 +39,9 @@ jobs:
         env:
           # "/<repo>/" for a project site, "/" for a user site or custom domain
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          # Where quote requests are sent (repo Settings → Secrets and variables → Actions → Variables).
+          # Leave unset and the form opens the visitor's email app instead.
+          VITE_FORM_ENDPOINT: ${{ vars.FORM_ENDPOINT }}
 
       - uses: actions/upload-pages-artifact@v3
         with:
