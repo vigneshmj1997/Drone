@@ -23,6 +23,36 @@ const SERVICES = [
     body: 'Multispectral crop-health mapping and targeted spraying plans that put inputs only where the field needs them.',
     tags: ['NDVI', 'Multispectral', 'Spray plans'],
   },
+  {
+    n: '05',
+    title: 'Thermal Drone Inspection',
+    body: 'Radiometric thermal imaging that finds heat loss, moisture ingress and electrical hotspots before they become failures.',
+    tags: ['Radiometric', 'Hotspot detection', 'Heat maps'],
+  },
+  {
+    n: '06',
+    title: 'Solar Plant Inspection',
+    body: 'Fast, panel-level thermal and visual scans of solar farms that pinpoint faulty cells, strings and soiling across every row.',
+    tags: ['Panel-level', 'Thermal + RGB', 'Fault mapping'],
+  },
+  {
+    n: '07',
+    title: 'Aerial Survey & Security',
+    body: 'Perimeter patrols, site surveillance and rapid aerial surveys that give security teams eyes over every corner of a site.',
+    tags: ['Perimeter patrol', 'Night vision', 'Live monitoring'],
+  },
+  {
+    n: '08',
+    title: 'Construction Monitoring',
+    body: 'Scheduled flights that track site progress, measure stockpiles and compare as-built work against plans week by week.',
+    tags: ['Progress reports', 'Volumetrics', 'BIM overlay'],
+  },
+  {
+    n: '09',
+    title: 'Industrial Inspection',
+    body: 'Safe close-range inspection of chimneys, tanks, pipelines and plant structures, with no confined-space entry or downtime.',
+    tags: ['Confined spaces', 'Corrosion checks', 'Asset reports'],
+  },
 ]
 
 export default function Services() {
